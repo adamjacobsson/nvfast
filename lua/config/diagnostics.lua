@@ -18,6 +18,13 @@ local function close_diag()
 end
 
 local function show_single_diag()
+  -- Only show in normal mode
+  local mode = vim.api.nvim_get_mode().mode
+  if mode:sub(1, 1) ~= "n" then
+    close_diag()
+    return
+  end
+
   local bufnr = vim.api.nvim_get_current_buf()
   local pos = vim.api.nvim_win_get_cursor(0)
   local diags = vim.diagnostic.get(bufnr, { lnum = pos[1] - 1 })
@@ -58,7 +65,7 @@ local function show_single_diag()
 end
 
 -- Show only the top diagnostic for the current line after CursorHold
-vim.api.nvim_create_autocmd({ "CursorHold", "CursorHoldI" }, {
+vim.api.nvim_create_autocmd({ "CursorHold" }, {
   callback = show_single_diag,
 })
 

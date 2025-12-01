@@ -13,15 +13,14 @@ return {
     local lspconfig = require("lspconfig")
 
     require("mason-lspconfig").setup({
-      ensure_installed = { "pyright" },
-      automatic_installation = true,
+      ensure_installed = {}, -- no auto-installed servers
+      automatic_installation = false,
       handlers = {
-        function(server)
-          lspconfig[server].setup({
-            capabilities = capabilities,
-          })
-        end,
+        -- Only configure servers you add explicitly below
       },
     })
+
+    -- Configure other servers here if desired, e.g.:
+    -- lspconfig.tsserver.setup({ capabilities = capabilities })
   end,
 }
