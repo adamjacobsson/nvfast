@@ -24,10 +24,6 @@ return {
           luasnip.lsp_expand(args.body)
         end,
       },
-      duplicates_default = 0,
-      duplicates = {
-        nvim_lsp = 1, -- prefer LSP; suppress duplicates from other sources
-      },
       mapping = cmp.mapping.preset.insert({
         ["<C-Space>"] = cmp.mapping.complete(),
         ["<CR>"] = cmp.mapping.confirm({ select = true }),
